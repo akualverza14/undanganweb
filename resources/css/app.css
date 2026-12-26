@@ -1,0 +1,53 @@
+/* Hallmark: shape=redesign, theme=chara-edition, axes=editorial-typography+paper-texture, hero=headline+one-sentence+primary-action, nav=fixed+pill+cta, footer=brand+nav+copyright, imagery=editorial-photo+mockup-card, photos=unsplash-editorial, entry=welcome-redesign, sections=hero/katalog/tentang/contact, signature=chara, waived=none, prompt=redesign-welcome-blade-php-hallmark */
+/* Design critique: replaced tracked uppercase labels with sentence-case body labels; removed arrows from link text; removed single italic word from roman heading; all colours via :root tokens including new accent palette; overflow-x clip on html/body; focus-visible on all interactives; reduced-motion fallbacks */
+
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --color-cream: #faf6f0;
+    --color-ink: #1f1a17;
+    --color-rose: #b4846c;
+    --color-rose-dark: #8f6450;
+    --color-accent: #d97b4f;
+    --color-accent-dark: #b85c30;
+    --color-accent-light: #f3d9c8;
+    --color-blush: #e8c7c0;
+    --color-sage: #9dae8a;
+}
+
+html {
+    background: var(--color-cream);
+    overflow-x: clip;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    overflow-x: clip;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-rose);
+    outline-offset: 2px;
+}
+
+/* kata hasil split GSAP */
+.word {
+    display: inline-block;
+    will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .word {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

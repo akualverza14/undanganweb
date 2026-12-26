@@ -1,0 +1,756 @@
+/*
+ * Halaman depan CHARA.
+ * Palet diambil dari kain nila dan kunyit: tinta nila tua, kertas dingin,
+ * dan satu warna tekanan kunyit yang dipakai hanya untuk tombol utama.
+ */
+
+:root {
+    --nila: #1e2556;
+    --nila-pudar: #4a5180;
+    --kertas: #f2f3f7;
+    --langit: #e1e5f5;
+    --garis: #cdd2e8;
+    --kunyit: #f2b632;
+    --kunyit-tua: #d99a14;
+
+    --font-display: 'Young Serif', Georgia, serif;
+    --font-body: 'Figtree', system-ui, sans-serif;
+
+    --lebar: 1180px;
+    --tinggi-header: 72px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--kertas);
+    overflow-x: clip;
+    scroll-padding-top: var(--tinggi-header);
+}
+
+body {
+    margin: 0;
+    overflow-x: clip;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--nila);
+    background: var(--kertas);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd {
+    margin: 0;
+}
+
+ol,
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: inherit;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 3px solid var(--nila);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--kunyit);
+    color: var(--nila);
+}
+
+.wrap {
+    width: 100%;
+    max-width: var(--lebar);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .wrap {
+        padding-inline: 2.5rem;
+    }
+}
+
+/* Tombol dan tautan --------------------------------------------------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.7rem 1.4rem;
+    border: 2px solid var(--nila);
+    border-radius: 999px;
+    font: 600 1rem/1.2 var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-solid {
+    background: var(--kunyit);
+    border-color: var(--kunyit);
+    color: var(--nila);
+}
+
+.btn-solid:hover {
+    background: var(--kunyit-tua);
+    border-color: var(--kunyit-tua);
+}
+
+.btn-line {
+    background: transparent;
+}
+
+.btn-line:hover {
+    background: var(--nila);
+    color: var(--kertas);
+}
+
+.link-quiet {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--garis);
+    text-underline-offset: 4px;
+}
+
+.link-quiet:hover {
+    text-decoration-color: var(--nila);
+}
+
+/* Header ---------------------------------------------------------------- */
+
+.site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: rgb(242 243 247 / 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--garis);
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--tinggi-header);
+}
+
+.brand {
+    font: 400 1.6rem/1 var(--font-display);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+}
+
+.nav {
+    position: relative;
+    display: none;
+    align-items: center;
+    margin-right: auto;
+    margin-left: 2rem;
+}
+
+.nav-pill {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 38px;
+    width: 0;
+    border-radius: 999px;
+    background: var(--nila);
+    opacity: 0;
+    transform: translate(0, -50%);
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease;
+}
+
+.nav-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nav-item.is-active {
+    color: var(--kertas);
+}
+
+.bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.bar-actions .link-quiet {
+    display: none;
+}
+
+.bar-actions .btn {
+    min-height: 42px;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.95rem;
+}
+
+.menu-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.mobile-menu {
+    padding: 0.5rem 1.25rem 1.25rem;
+    border-top: 1px solid var(--garis);
+    background: var(--kertas);
+}
+
+.mobile-menu[hidden] {
+    display: none;
+}
+
+.mobile-menu a {
+    display: block;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--garis);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+@media (min-width: 900px) {
+    .nav {
+        display: flex;
+    }
+
+    .bar-actions .link-quiet {
+        display: inline;
+    }
+
+    .menu-btn,
+    .mobile-menu {
+        display: none;
+    }
+}
+
+/* Bagian umum ----------------------------------------------------------- */
+
+.section {
+    padding-block: 4.5rem;
+}
+
+@media (min-width: 900px) {
+    .section {
+        padding-block: 6.5rem;
+    }
+}
+
+.section-title {
+    font: 400 clamp(1.9rem, 4.4vw, 3rem) / 1.2 var(--font-display);
+    max-width: 18ch;
+    text-wrap: balance;
+}
+
+.section-note {
+    margin-top: 1rem;
+    max-width: 52ch;
+    color: var(--nila-pudar);
+}
+
+/* Kata hasil pecahan GSAP */
+.w {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+}
+
+.w-in {
+    display: inline-block;
+    will-change: transform;
+}
+
+/* Hero ------------------------------------------------------------------ */
+
+.hero {
+    display: grid;
+    gap: 3rem;
+    padding-top: calc(var(--tinggi-header) + 2.5rem);
+    padding-bottom: 4rem;
+}
+
+.hero-title {
+    font: 400 clamp(2.2rem, 5.2vw, 3.7rem) / 1.14 var(--font-display);
+    max-width: 17ch;
+    text-wrap: balance;
+}
+
+.lede {
+    margin-top: 1.5rem;
+    max-width: 44ch;
+    font-size: 1.2rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.hero-facts {
+    margin-top: 2.25rem;
+    max-width: 46ch;
+    color: var(--nila-pudar);
+    font-size: 0.98rem;
+}
+
+.hero-demo {
+    justify-self: center;
+    width: 100%;
+    max-width: 330px;
+}
+
+.demo-field {
+    display: block;
+    margin-bottom: 1.25rem;
+}
+
+.demo-field span {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.demo-field input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.6rem 1rem;
+    border: 2px solid var(--nila);
+    border-radius: 12px;
+    background: #fff;
+    font: 500 1rem var(--font-body);
+    color: var(--nila);
+}
+
+.phone {
+    padding: 10px;
+    border-radius: 40px;
+    background: var(--nila);
+    box-shadow: 0 30px 50px -28px rgb(30 37 86 / 0.55);
+}
+
+.phone-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 420px;
+    padding: 2.5rem 1.5rem;
+    border-radius: 30px;
+    background: var(--bg);
+    color: var(--text);
+    text-align: center;
+}
+
+.screen-small {
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.screen-guest {
+    max-width: 100%;
+    font: 400 1.35rem/1.25 var(--font-display);
+    overflow-wrap: anywhere;
+}
+
+.screen-names {
+    margin-top: 1.75rem;
+    font: 400 1.95rem/1.15 var(--font-display);
+    color: var(--accent);
+}
+
+.screen-when {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.screen-button {
+    margin-top: 1.75rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.demo-url {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--nila-pudar);
+}
+
+.demo-url code {
+    display: block;
+    margin-top: 0.2rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 8px;
+    background: var(--langit);
+    color: var(--nila);
+    font: 500 0.85rem/1.4 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 900px) {
+    .hero {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 4rem;
+        padding-top: calc(var(--tinggi-header) + 4rem);
+        padding-bottom: 5.5rem;
+    }
+
+    .hero-demo {
+        justify-self: end;
+    }
+}
+
+/* Katalog --------------------------------------------------------------- */
+
+.themes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1rem;
+    margin-top: 3rem;
+}
+
+@media (min-width: 900px) {
+    .themes {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2.5rem 1.5rem;
+    }
+}
+
+.theme-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    aspect-ratio: 4 / 5;
+    padding: 1rem;
+    border: 1px solid var(--garis);
+    border-radius: 18px;
+    background: var(--bg);
+    color: var(--text);
+    text-align: center;
+    text-decoration: none;
+}
+
+.cover-to {
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+.cover-names {
+    font: 400 clamp(1.3rem, 2.4vw, 1.75rem) / 1.15 var(--font-display);
+    color: var(--accent);
+}
+
+.cover-date {
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+}
+
+.theme-info {
+    margin-top: 1rem;
+}
+
+.theme-info h3 {
+    font: 400 1.4rem/1.2 var(--font-display);
+}
+
+.theme-info p {
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+    color: var(--nila-pudar);
+}
+
+.theme-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.theme-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+}
+
+.js-motion .theme {
+    opacity: 0;
+}
+
+.custom-order {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--garis);
+}
+
+.custom-order p {
+    max-width: 52ch;
+}
+
+/* Fitur ----------------------------------------------------------------- */
+
+.features {
+    background: var(--langit);
+}
+
+.features-grid {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.feature-list {
+    display: grid;
+}
+
+.feature-list > div {
+    padding-block: 1.4rem;
+    border-top: 1px solid var(--garis);
+}
+
+.feature-list > div:last-child {
+    border-bottom: 1px solid var(--garis);
+}
+
+.feature-list dt {
+    font: 400 1.3rem/1.3 var(--font-display);
+}
+
+.feature-list dd {
+    margin-top: 0.35rem;
+    max-width: 56ch;
+    color: var(--nila-pudar);
+}
+
+@media (min-width: 900px) {
+    .features-grid {
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 5rem;
+    }
+}
+
+/* Cara pesan ------------------------------------------------------------ */
+
+.steps {
+    display: grid;
+    gap: 2rem;
+    margin-top: 3rem;
+    counter-reset: langkah;
+}
+
+.steps li {
+    position: relative;
+    padding-left: 3.5rem;
+    counter-increment: langkah;
+}
+
+.steps li::before {
+    content: counter(langkah);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 2px solid var(--nila);
+    border-radius: 50%;
+    font: 400 1.1rem/1 var(--font-display);
+}
+
+.steps h3 {
+    font: 400 1.35rem/1.3 var(--font-display);
+}
+
+.steps p {
+    margin-top: 0.3rem;
+    max-width: 52ch;
+    color: var(--nila-pudar);
+}
+
+@media (min-width: 900px) {
+    .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem 4rem;
+    }
+}
+
+/* Penutup --------------------------------------------------------------- */
+
+.closing {
+    background: var(--nila);
+    color: var(--kertas);
+}
+
+.closing .wrap {
+    display: grid;
+    gap: 1.75rem;
+    padding-block: 4.5rem;
+}
+
+.closing h2 {
+    font: 400 clamp(1.9rem, 4.4vw, 3rem) / 1.2 var(--font-display);
+    max-width: 18ch;
+    text-wrap: balance;
+}
+
+.closing p {
+    max-width: 50ch;
+    color: #c4c9e6;
+}
+
+.closing .btn-line {
+    border-color: var(--kertas);
+    color: var(--kertas);
+}
+
+.closing .btn-line:hover {
+    background: var(--kertas);
+    color: var(--nila);
+}
+
+.closing :focus-visible {
+    outline-color: var(--kunyit);
+}
+
+/* Footer ---------------------------------------------------------------- */
+
+.site-footer {
+    padding-block: 2.5rem;
+}
+
+.footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+}
+
+.footer-row nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+}
+
+.footer-row nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+}
+
+.footer-row nav a:hover {
+    text-decoration: underline;
+}
+
+.copyright {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--nila-pudar);
+}
+
+/* Tombol WhatsApp melayang --------------------------------------------- */
+
+.wa-float {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    padding: 0 1rem;
+    border-radius: 999px;
+    background: var(--nila);
+    color: var(--kertas);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 14px 28px -14px rgb(30 37 86 / 0.7);
+}
+
+.wa-float:hover {
+    background: #2b3478;
+}
+
+.wa-float svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.wa-float span {
+    display: none;
+}
+
+@media (min-width: 640px) {
+    .wa-float span {
+        display: inline;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
